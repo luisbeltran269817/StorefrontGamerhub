@@ -7,6 +7,7 @@
     --tertiary-dark: #060E20;
     --accent-dark: #06b6d4;
     --texto-h1:Space Grotesk;
+    --estado-error: #CC1C00;
 }
 
 * {
@@ -2824,6 +2825,15 @@ body.admin {
 
 /*estilos para el mensaje de error*/
 .mensaje-error {
+    background-color: var(--estado-error);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 20px;
+    text-align: center;
+}
+
+#mensaje-error {
     background-color: var(--estado-error);
     color: white;
     padding: 12px;
