@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesion - GamerHub</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+<main class="autenticacion-container">
+    <section class="autenticacion-card">
+        <div class="autenticacion-card-header">
+            <h1>¡Bienvenido de vuelta, Gamer!</h1>
+            <h2>Ingresa a tu cuenta para gestionar tus reservas físicas, órdenes y catálogo.</h2>
+        </div>
+        <div class="autenticacion-card-body">
+            <form method="post" action="/inicioSesion" enctype="application/x-www-form-urlencoded">
+                <p id="mensaje-error"></p>
+
+                <div class="credenciales">
+                    <label for="correo">Correo Electronico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="correo@gmail.com" required minlength="5" maxlength="100">
+                </div>
+                <div class="credenciales">
+                    <label for="contrasenia">Contraseña</label>
+                    <input type="password" id="contrasenia" name="contrasenia" placeholder="******" required minlength="8">
+                </div>
+                <div class="credenciales">
+                    <button type="submit" class="btn-primary">Iniciar Sesion</button>
+                </div>
+            </form>
+        </div>
+        <p>
+            ¿Aún no tienes una cuenta GamerHub? <br><a href="/registro"><span class="registroTexto">Registrate gratis</span></a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

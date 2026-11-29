@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Información de envío</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body class="conBarras">
+
+<!-- barra superior -->
+<div class="barra-superior">
+    <a href="/catalogo" class="barra-superior-texto">← Gamerhub</a>
+    <div class="barra-superior-imagen">
+        <img src="/imgs/pfp.png" alt="pfp">
+    </div>
+</div>
+
+<!-- contenido de la página -->
+<main class="envio-container">
+
+    <a href="/carrito" class="btn-volver">
+        <img src="/imgs/flechaVolver.png" alt="">
+        <span>Volver al carrito</span>
+    </a>
+
+    <h1 class="envio-titulo">Información de envío - GamerHub</h1>
+
+    <section class="envio-card">
+        <h2>Dirección de Entrega</h2>
+
+        <form method="post" action="/direcciones" enctype="application/x-www-form-urlencoded">
+
+            <div class="credenciales">
+                <label for="calle">Calle</label>
+                <input type="text" id="calle" name="calle" placeholder="Parangaricutirimicuaro" required minlength="3" maxlength="100">
+            </div>
+
+            <div class="credenciales">
+                <label for="numero">No. de casa</label>
+                <input type="text" id="numero" name="numero" placeholder="2067" required maxlength="10">
+            </div>
+
+            <div class="credenciales">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" placeholder="Ciudad de México" required minlength="2" maxlength="60">
+            </div>
+
+            <div class="credenciales">
+                <label for="estado">Estado</label>
+                <input type="text" id="estado" name="estado" placeholder="CDMX" required minlength="2" maxlength="60">
+            </div>
+
+            <div class="credenciales">
+                <label for="codigoPostal">Código Postal</label>
+                <input type="text" id="codigoPostal" name="codigoPostal" placeholder="03230" required minlength="5" maxlength="5">
+            </div>
+
+            <button type="submit" class="btn-primary">Guardar Dirección Y Volver</button>
+        </form>
+    </section>
+</main>
+
+<!-- barra inferior -->
+<footer class="barra-inferior">
+    <nav>
+        <a href="/prueba"><img src="/imgs/catalogo.png" alt="pfp">Catálogo</a>
+        <a href="/carrito"><img src="/imgs/carrito.png" alt="pfp">Carrito</a>
+        <a href="/prueba"><img src="/imgs/ordenes.png" alt="pfp">Órdenes</a>
+        <a href="/inicioSesion" id="enlace-cuenta"><img src="/imgs/cuenta.png" alt="pfp"><span>Iniciar sesión</span></a>
+    </nav>
+</footer>
+
+</body>
+</html>
