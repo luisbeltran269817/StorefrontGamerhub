@@ -2044,7 +2044,7 @@ body.admin {
         .orden-folio{
             grid-column: 1/2;
             grid-row: 1/2;
-            font-size: 3.5rem;
+            font-size: 2.5rem;
         }
 
         .orden-estado{
@@ -2081,7 +2081,7 @@ body.admin {
                 height: 3.5rem;
             }
             .orden-numeroGuia{
-                font-size: 2.5rem;
+                font-size: 2rem;
             }
         }
     }
