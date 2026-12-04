@@ -9,7 +9,7 @@ const plantillaArticulo = (detalle) => `
         </div>
         <div class="confirmacion-producto-info">
             <h3>${detalle.nombre}</h3>
-            <p class="confirmacion-producto-plataforma">${detalle.plataforma} * x${detalle.cantidad}</p>
+            <p class="confirmacion-producto-plataforma">${detalle.plataforma} - x${detalle.cantidad}</p>
             <p class="confirmacion-producto-precio">${formatearPrecio(detalle.subtotal)}</p>
         </div>
     </article>`
