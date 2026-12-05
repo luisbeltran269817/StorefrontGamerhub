@@ -22,6 +22,28 @@ class DireccionService{
         }
 
     }
+
+     //lista las direcciones del cliente que ya pasó el login
+    static async listar(token){
+        if (!token) {
+            throw new Error("Se debe tener una sesión activa para ver las direcciones")
+        }
+
+        const response = await fetch(`${BASE_URL}/direcciones`, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || "Ocurrio un error al obtener las direcciones")
+        }
+
+        return data;
+    }
 }
 
 export default DireccionService;
