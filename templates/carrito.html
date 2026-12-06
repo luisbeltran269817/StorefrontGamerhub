@@ -19,65 +19,27 @@
 <main class="container">
     <h2 style="font-size:4rem; margin-bottom:20px; margin-top: 20px;">Articulos en carrito</h2>
 
-    <!-- este div representa un producto en el carrito -->
-    <div class="producto-card-grid">
-        <div class="producto-card-imagen"><img src="/imgs/haloinfinite.jpeg" alt="producto"></div>
-        <div class="producto-card-nombre">Halo Infinite: Steelbook Edition</div>
-        <div class="producto-card-soporteFisico">Disco, caja metalica coleccionable</div>
-        <div class="producto-card-precioUnitario">Unitario $44.99</div>
-        <div class="producto-card-precioTotal">$89.98</div>
-        <div class="contador-productos-carrito">
-            <button>-</button>
-            <div class="contador-cantidad">2</div>
-            <button>+</button>
-        </div>
-    </div>
-
-    <div class="producto-card-grid">
-        <div class="producto-card-imagen"><img src="/imgs/zeldatotk.jpg" alt="producto"></div>
-        <div class="producto-card-nombre">Zelda: Tears of The Kingdom</div>
-        <div class="producto-card-soporteFisico">Cartucho, caja regular</div>
-        <div class="producto-card-precioUnitario">Unitario $54.99</div>
-        <div class="producto-card-precioTotal">$54.99</div>
-        <div class="contador-productos-carrito">
-            <button>-</button>
-            <div class="contador-cantidad">1</div>
-            <button>+</button>
-        </div>
-    </div>
-
-    <div class="producto-card-grid">
-        <div class="producto-card-imagen"><img src="/imgs/worldzero.jpg" alt="producto"></div>
-        <div class="producto-card-nombre">World // Zero</div>
-        <div class="producto-card-soporteFisico">Disco, caja regular</div>
-        <div class="producto-card-precioUnitario">Unitario $29.99</div>
-        <div class="producto-card-precioTotal">$29.99</div>
-        <div class="contador-productos-carrito">
-            <button>-</button>
-            <div class="contador-cantidad">1</div>
-            <button>+</button>
-        </div>
-    </div>
-
-    <!-- y esta última card es para el resumen de compra -->
-    <div class="resumenCompra-card">
+    <!-- las cards de productos las genera js/pages/carrito.js -->
+    <div id="lista-carrito"></div>
+    <p id="carrito-vacio" class="carrito-vacio" style="display:none">Tu carrito está vacío</p>
+    <!-- y esta última card es para el resumen de compra, empieza oculta y el js la muestra si hay productos -->
+    <div class="resumenCompra-card" id="resumen-compra" style="display:none">
         <h2 style="font-size: 2.5rem">Resumen de compra</h2>
         <p class="texto-izq">
-            Subtotal (3 articulos):<br>
+            Subtotal (<span id="resumen-articulos"></span> articulos):<br>
             Envio express DHL:<br>
             Impuestos IVA:
         </p>
         <p class="texto-der">
-            $174.96<br>
+            <span id="resumen-subtotal"></span><br>
             $0.00 (Gratis)<br>
             $0.00 (Incluidos)
         </p>
-        <h2 class="resumenCompra-card-total">Total a pagar: $174.96</h2>
+        <h2 class="resumenCompra-card-total" id="resumen-total"></h2>
     </div>
 
-    <!-- esto usa javascript, pero el profe dijo que la parte de usuario sería con javascript, así que debería estar bien -->
     <!-- no lo hice <a> porque quería que se viera como un botón y reutilizar la clase btn-primary -->
-    <button type="button" class="btn-primary" onclick="window.location.href='/prueba'">Continuar a información de envío</button>
+    <button type="button" class="btn-primary" id="btn-continuar" style="display:none">Continuar a información de envío</button>
 
 </main>
 

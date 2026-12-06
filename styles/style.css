@@ -1057,6 +1057,15 @@ input:focus{
     }
 }
 
+.carrito-vacio {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--primary-dark);
+    background-color: var(--accent-dark);
+    padding: 20px;
+    border-radius: 15px;
+}
+
 /*galeria*/
 .producto-galeria {
     margin-bottom: 20px;

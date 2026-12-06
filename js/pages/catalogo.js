@@ -60,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <article class="catalogo-card">
 
                     <a href="/templates/verProducto.html?id=${p.varianteId}" class="catalogo-card-imagen">
-                        <img
-                            src="${obtenerImagen(p.imagenUrl)}"
-                            alt="${p.nombre}">
+                       <img src="${p.imagenUrl}" alt="${p.nombre}">
                     </a>
 
                     <p class="catalogo-card-plataforma">
