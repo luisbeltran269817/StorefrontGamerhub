@@ -2842,3 +2842,30 @@ body.admin {
     text-align: center;
 }
 
+/* media query para escritorio*/
+@media (min-width: 1024px) {
+    .container,
+    .catalogo-container,
+    .producto-container {
+        width: 80%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+     /*formularios mas angostos para que no se abarquen toda la pantalla*/
+    .autenticacion-container,
+    .registro-container,
+    .envio-container,
+    .checkout-container,
+    .confirmacion-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /*3 tarjetas por fila*/
+    .catalogo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
