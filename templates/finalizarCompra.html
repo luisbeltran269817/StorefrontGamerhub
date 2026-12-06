@@ -27,22 +27,13 @@
 
         <section class="checkout-card">
             <h2>Resumen del Pedido</h2>
-
-            <article class="resumen-item">
-                <img src="/imgs/eldenRingShadow.jpeg" alt="Elden Ring: Shadow of the Erdtree">
-                <div class="resumen-info">
-                    <h3>Elden Ring: Shadow of the Erdtree</h3>
-                    <p class="resumen-edicion">Collector’s Edition · PS5</p>
-                    <p class="resumen-precio">$149.99 USD</p>
-                </div>
-            </article>
-
+            <div id="resumen-items"></div>
             <div class="resumen-total">
                 <div>
                     <p class="total-label">Total a Pagar</p>
                     <p class="total-nota">Impuestos y aranceles incluidos</p>
                 </div>
-                <p class="total-monto">$149.99 USD</p>
+                <p class="total-monto" id="resumen-total"></p>
             </div>
         </section>
 
@@ -80,7 +71,7 @@
             </div>
         </section>
 
-        <button type="submit" class="btn-primary">Pagar $149.99 USD</button>
+        <button type="submit" class="btn-primary">Pagar</button>
     </form>
 </main>
 

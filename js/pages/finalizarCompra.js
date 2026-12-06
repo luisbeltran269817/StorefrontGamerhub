@@ -1,6 +1,21 @@
 import AuthService from '../services/AuthService.js'
 import DireccionService from '../services/DireccionService.js'
 import OrdenService from '../services/OrdenService.js'
+import CarritoService from '../services/CarritoService.js'
+
+//formato de precio con 2 decimales
+const formatearPrecio = (cantidad) => `$${cantidad.toFixed(2)}`
+
+//html de un producto del resumen del pedido
+const plantillaResumen = (detalle) => `
+    <article class="resumen-item">
+        <img src="${detalle.imagenUrl}" alt="${detalle.nombre}">
+        <div class="resumen-info">
+            <h3>${detalle.nombre}</h3>
+            <p class="resumen-edicion">${detalle.plataforma} - x${detalle.cantidad}</p>
+            <p class="resumen-precio">${formatearPrecio(detalle.subtotal)} USD</p>
+        </div>
+    </article>`
 
 document.addEventListener('DOMContentLoaded', async ()=>{
 
@@ -14,6 +29,16 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     const listaDirecciones = document.getElementById('lista-direcciones')
     const form = document.querySelector('form')
     const botonPagar = form.querySelector('button[type="submit"]')
+
+    //resumen del pedido con el contenido de carrito
+    try {
+        const carrito = await CarritoService.obtenerCarrito(token)
+        document.getElementById('resumen-items').innerHTML = carrito.detalles.map(plantillaResumen).join('')
+        document.getElementById('resumen-total').textContent = `${formatearPrecio(carrito.total)} USD`
+        botonPagar.textContent = `Pagar ${formatearPrecio(carrito.total)} USD`
+    } catch (error) {
+        alert(error.message)
+    }
 
     try {
         const direcciones = await DireccionService.listar(token)
