@@ -2842,3 +2842,14 @@ body.admin {
     text-align: center;
 }
 
+/* media query para escritorio*/
+@media (min-width: 1024px) {
+    .container,
+    .catalogo-container,
+    .producto-container {
+        width: 80%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+}
+
