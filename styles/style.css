@@ -2851,5 +2851,17 @@ body.admin {
         max-width: 1100px;
         margin: 0 auto;
     }
+
+     /*formularios mas angostos para que no se abarquen toda la pantalla*/
+    .autenticacion-container,
+    .registro-container,
+    .envio-container,
+    .checkout-container,
+    .confirmacion-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
 }
 
