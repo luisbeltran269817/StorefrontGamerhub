@@ -1,5 +1,5 @@
 import AuthService from '../services/AuthService.js'
-import CatalogoService from '../services/catalogoService.js'
+import CatalogoService from '../services/CatalogoService.js'
 import CarritoService from '../services/CarritoService.js'
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -59,11 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.innerHTML = productos.map(p => `
                 <article class="catalogo-card">
 
-                    <div class="catalogo-card-imagen">
+                    <a href="/templates/verProducto.html?id=${p.varianteId}" class="catalogo-card-imagen">
                         <img
                             src="${obtenerImagen(p.imagenUrl)}"
                             alt="${p.nombre}">
-                    </div>
+                    </a>
 
                     <p class="catalogo-card-plataforma">
                         ${p.plataforma}
