@@ -2,70 +2,58 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Elden Ring: Shadow of the Erdtree</title>
+    <title>Producto</title>
     <link rel="stylesheet" href="/styles/style.css">
 </head>
 <body class="conBarras">
 
 <!-- barra superior -->
 <div class="barra-superior">
-    <a href="/catalogo" class="barra-superior-texto">← Gamerhub</a>
+    <a href="/templates/catalogo.html" class="barra-superior-texto">← Gamerhub</a>
     <div class="barra-superior-imagen">
         <img src="/imgs/pfp.png" alt="pfp">
     </div>
 </div>
 
-<!-- contenido de la página -->
+<!-- contenido de la página: lo llena verProducto.js con ProductoService -->
 <main class="producto-container">
 
     <div class="producto-acciones">
-        <a href="/catalogo" class="btn-volver">
+        <a href="/templates/catalogo.html" class="btn-volver">
             <img src="/imgs/flechaVolver.png" alt="">
             <span>Volver al Catálogo</span>
         </a>
     </div>
-    <section class="producto-galeria">
-        <input type="radio" id="foto1" name="foto" checked>
-        <input type="radio" id="foto2" name="foto">
-        <input type="radio" id="foto3" name="foto">
-        <input type="radio" id="foto4" name="foto">
 
-        <div class="producto-imagen-principal">
-            <img class="foto1" src="/imgs/eldenRingShadow.jpeg" alt="Box set coleccionista completo">
-            <img class="foto2" src="/imgs/eldenRingCaja.png" alt="Caja steelbook">
-            <img class="foto3" src="/imgs/eldenRingLibro.png" alt="Libro de arte">
-            <img class="foto4" src="/imgs/eldenRingDisco.png" alt="Disco físico">
-        </div>
-
-        <div class="producto-miniaturas">
-            <label for="foto1"><img src="/imgs/eldenRingShadow.jpeg" alt="Ver box set"></label>
-            <label for="foto2"><img src="/imgs/eldenRingCaja.png" alt="Ver caja steelbook"></label>
-            <label for="foto3"><img src="/imgs/eldenRingLibro.png" alt="Ver libro de arte"></label>
-            <label for="foto4"><img src="/imgs/eldenRingDisco.png" alt="Ver disco físico"></label>
-        </div>
-    </section>
+    <!-- galeria (se genera con js) -->
+    <section class="producto-galeria"></section>
 
     <section class="producto-info">
-        <p class="producto-marca">FROMSOFTWARE • BANDAI NAMCO</p>
-        <h1>Elden Ring: Shadow of the Erdtree — Collector’s Edition</h1>
-        <p class="producto-plataforma">PS5 • 1 Disco Físico</p>
-        <p class="producto-precio">$149.99</p>
-        <p class="producto-nota">Precio final incluye impuestos de importación e IVA.</p>
+        <p class="producto-marca" id="marca"></p>
+        <h1 id="nombre"></h1>
+
+        <!-- chips de variantes (se generan con js) -->
+        <div class="catalogo-plataformas" id="variantes"></div>
+
+        <div id="detalle-variante">
+            <p class="producto-plataforma" id="plataforma"></p>
+            <p class="producto-precio" id="precio"></p>
+            <p class="producto-nota">Precio final incluye impuestos de importación e IVA.</p>
+        </div>
+        <p class="producto-nota" id="sin-disponibilidad" hidden>Este producto no está disponible por el momento.</p>
     </section>
 
-    <form method="post" action="/carrito/agregar" class="producto-compra" enctype="application/x-www-form-urlencoded">
-        <input type="hidden" name="idProducto" value="1">
-
+    <form id="form-compra" class="producto-compra">
         <div class="producto-cantidad-fila">
             <label for="cantidad">Cantidad a Comprar</label>
             <div class="producto-contador">
-                <button type="button">−</button>
+                <button type="button" id="menos">−</button>
                 <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="10" required>
-                <button type="button">+</button>
+                <button type="button" id="mas">+</button>
             </div>
         </div>
 
-        <button type="submit" class="btn-primary">Agregar al Carrito</button>
+        <button type="submit" class="btn-primary" id="btn-agregar">Agregar al Carrito</button>
 
         <div class="producto-envio">
             <img src="/imgs/escudo.png" alt="">
@@ -77,33 +65,33 @@
         <h2>Ficha técnica</h2>
         <div class="producto-ficha-fila">
             <span>Soporte Físico:</span>
-            <span>Disco Blu-Ray 4K (66GB)</span>
+            <span id="ficha-soporte"></span>
         </div>
         <div class="producto-ficha-fila">
             <span>Región:</span>
-            <span>Región 1 / Global (Sin bloqueo)</span>
+            <span id="ficha-region"></span>
         </div>
         <div class="producto-ficha-fila">
             <span>Idiomas / Voces:</span>
-            <span>Español, Inglés, Japonés</span>
+            <span id="ficha-idiomas"></span>
         </div>
         <div class="producto-ficha-fila">
             <span>Dimensiones:</span>
-            <span>34 x 26 x 16 cm • 1.45 kg</span>
+            <span id="ficha-dimensiones"></span>
         </div>
         <div class="producto-ficha-fila">
             <span>Estado:</span>
-            <span class="producto-estado">100% Nuevo y Sellado de Fábrica</span>
+            <span class="producto-estado" id="ficha-estado"></span>
         </div>
     </section>
 
     <section class="producto-sinopsis">
         <input type="checkbox" id="sinopsisAbierta">
         <div class="producto-sinopsis-titulo">
-            <h3>Sinopsis de la Expansión</h3>
+            <h3>Descripción</h3>
             <img src="/imgs/sinopsis.png" alt="">
         </div>
-        <p class="producto-sinopsis-texto">Guiados por el Emípyreo Miquella, los jugadores son convocados a la Tierra Sombría, un lugar ensombrecido por el Árbol Áureo donde la diosa</p>
+        <p class="producto-sinopsis-texto" id="descripcion"></p>
         <label for="sinopsisAbierta" class="producto-sinopsis-boton">
             <span class="leer-mas">Leer más...</span>
             <span class="leer-menos">Leer menos</span>
@@ -114,13 +102,14 @@
 <!-- barra inferior -->
 <footer class="barra-inferior">
     <nav>
-        <a href="/prueba"><img src="/imgs/catalogo.png" alt="pfp">Catálogo</a>
-        <a href="/carrito"><img src="/imgs/carrito.png" alt="pfp">Carrito</a>
-        <a href="/prueba"><img src="/imgs/ordenes.png" alt="pfp">Órdenes</a>
-        <a href="/inicioSesion" id="enlace-cuenta"><img src="/imgs/cuenta.png" alt="pfp"><span>Iniciar sesión</span></a>
+        <a href="/templates/catalogo.html"><img src="/imgs/catalogo.png" alt="">Catálogo</a>
+        <a href="/templates/carrito.html"><img src="/imgs/carrito.png" alt="">Carrito</a>
+        <a href="/templates/ordenes.html"><img src="/imgs/ordenes.png" alt="">Órdenes</a>
+        <a href="/templates/perfil.html" id="enlace-cuenta"><img src="/imgs/cuenta.png" alt=""><span>Perfil</span></a>
     </nav>
 </footer>
 
+<script type="module" src="/js/pages/verProducto.js"></script>
 
 </body>
 </html>

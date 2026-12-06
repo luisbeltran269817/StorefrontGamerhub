@@ -8,7 +8,7 @@
 <body class="conBarras">
 
 <div class="barra-superior">
-    <a href="/prueba" class="barra-superior-texto">← Gamerhub</a>
+    <a href="/templates/catalogo.html" class="barra-superior-texto">← Gamerhub</a>
     <div class="barra-superior-imagen">
         <img src="/imgs/pfp.png" alt="Foto de perfil">
     </div>
@@ -19,8 +19,8 @@
     <section class="tarjeta perfil-usuario">
         <img src="/imgs/pfp.png" alt="Foto de perfil">
         <div>
-            <h1>Alex Vance</h1>
-            <p>alex.vance@gamerhub.io</p>
+            <h1 id="perfil-nombre"></h1>
+            <p id="perfil-correo"></p>
         </div>
     </section>
 
@@ -41,12 +41,14 @@
 
 <footer class="barra-inferior">
     <nav>
-        <a href="/catalogo"><img src="/imgs/catalogo.png" alt="">Catálogo</a>
-        <a href="/carrito"><img src="/imgs/carrito.png" alt="">Carrito</a>
-        <a href="/prueba"><img src="/imgs/ordenes.png" alt="">Órdenes</a>
-        <a href="/perfil"><img src="/imgs/cuenta.png" alt="">Cuenta</a>
+        <a href="/templates/catalogo.html"><img src="/imgs/catalogo.png" alt="">Catálogo</a>
+        <a href="/templates/carrito.html"><img src="/imgs/carrito.png" alt="">Carrito</a>
+        <a href="/templates/ordenes.html"><img src="/imgs/ordenes.png" alt="">Órdenes</a>
+        <a href="/templates/perfil.html"><img src="/imgs/cuenta.png" alt="">Cuenta</a>
     </nav>
 </footer>
+
+<script type="module" src="/js/pages/perfil.js"></script>
 
 </body>
 </html>
