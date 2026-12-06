@@ -19,7 +19,7 @@ class OrdenService {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Ocurrio un error al crear la orden")
+            throw new Error(data.detalles?.[0] || data.error || "Ocurrio un error al crear la orden")
         }
 
         return data;
