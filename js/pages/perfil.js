@@ -19,4 +19,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         alert(error.message)
         window.location.href = '/templates/inicioSesion.html'
     }
+
+    const btnLogout = document.querySelector(".btnEliminarCategoria")
+    btnLogout.addEventListener("click", async(e)=>{
+        AuthService.logout()
+        window.location.href = '/templates/inicioSesion.html'
+    })
 })
